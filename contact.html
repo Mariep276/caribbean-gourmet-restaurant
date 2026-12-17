@@ -637,7 +637,9 @@
           will be happy to assist you.
         </p>
 
-        <form id="contactForm">
+      <form id="contactForm"
+      action="https://formspree.io/f/xaejbvdp"
+      method="POST">
 
           <div class="form-group">
             <label for="fullName">Full Name</label>
@@ -700,10 +702,10 @@
           </button>
 
           <p class="form-note">
-            Portfolio demonstration: this form opens your email
-            application to prepare a message. It does not send
-            information to a restaurant server.
-          </p>
+  Portfolio demonstration: this form delivers your
+  inquiry by email. No actual restaurant reservations
+  or bookings are confirmed.
+</p>
 
         </form>
 
@@ -805,41 +807,7 @@
 
       }
 
-      // CONTACT FORM
-      const contactForm = document.getElementById("contactForm");
-
-      if (contactForm) {
-        contactForm.addEventListener("submit", function (event) {
-          event.preventDefault();
-
-          if (!contactForm.reportValidity()) {
-            return;
-          }
-
-          const name = document.getElementById("fullName").value.trim();
-          const email = document.getElementById("email").value.trim();
-          const phone = document.getElementById("phone").value.trim();
-          const inquiry = document.getElementById("inquiry");
-          const inquiryText = inquiry.options[inquiry.selectedIndex].text;
-          const message = document.getElementById("message").value.trim();
-
-          const subject = encodeURIComponent(
-            "Caribbean Gourmet Restaurant - " + inquiryText
-          );
-
-          const body = encodeURIComponent(
-            "Name: " + name + "\n" +
-            "Email: " + email + "\n" +
-            "Phone: " + (phone || "Not provided") + "\n" +
-            "Inquiry: " + inquiryText + "\n\n" +
-            "Message:\n" + message
-          );
-
-          window.location.href =
-            "mailto:reservations@example.com?subject=" +
-            subject + "&body=" + body;
-        });
-      }
+      
 
     });
   </script>
